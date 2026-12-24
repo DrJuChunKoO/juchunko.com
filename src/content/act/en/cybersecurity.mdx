@@ -1,10 +1,11 @@
 ---
 title: "Cybersecurity Legislation and Issue Advocacy"
-description: "Demand that MODA publish TLS certificate replacement progress for government websites and build cross-CA backup with automated short-lived certificate management; immediately provide multi-year project budgets to address the shortfall in SME cybersecurity joint defense funding (averaging only 59 NTD per company annually), and establish a single complaint window with regular error rate disclosures to protect digital human rights from government anti-fraud measure overreach."
+description: "Demand that MODA publish the final TLS certificate replacement results and third-party test results for government websites and build cross-CA backup with automated short-lived certificate management; immediately provide multi-year project budgets to address the shortfall in SME cybersecurity joint defense funding (averaging only 59 NTD per company annually), and establish a single complaint window with regular error rate disclosures to protect digital human rights from government anti-fraud measure overreach."
 date: 2026-11-02
+updatedDate: 2026-12-24
 newsTopicIds: ["bad2d5e5-13f3-42f8-bc22-f5720a67d0d1"]
 emoji: "🛡️"
-status: "Tracking the TWCA intermediate certificate revocation and demanding public replacement progress and cross-CA backup; cybersecurity budget and legislative advocacy continue"
+status: "Affected TWCA intermediate certificates were revoked on 2026/11/06; tracking final government replacement results, third-party testing, and cross-CA backup; general inquiry calls for a larger joint defense budget"
 ---
 
 import Cards from "@/components/Cards.astro";
@@ -23,7 +24,7 @@ Cybersecurity reform is not only a technical issue. It is a shared defense for d
 <ActProgress
 	label="Current progress"
 	value={45}
-	status="TWCA intermediate certificates must be revoked before 2026/11/6, and MODA is asked to publish daily replacement progress; cybersecurity budget and legislative advocacy continue."
+	status="Affected TWCA intermediate certificates were revoked on 2026/11/6, while final government replacement results and third-party test results have yet to be published; the 11/17 general inquiry called for a larger joint defense budget and more company security testing."
 />
 
 ## The Silent War in Cyberspace
@@ -82,6 +83,20 @@ In the Legislative Yuan’s 2025 general policy inquiry, Legislator Ju-Chun Ko d
 
 <YouTube id="B8rUHIRpB8c" title="Inquiry on Taiwan's cybersecurity gaps and MODA funding" />
 
+### 2026 General Inquiry: Raise the Joint Defense Budget and Testing Capacity
+
+In the [general inquiry](https://acta.tw/evidence/ev_gz_LCIDC01_1158603_00003_4e7a5795115d) on November 17, 2026, Legislator Ju-Chun Ko pointed out that 165 of the 173 cybersecurity incidents publicly disclosed this year as of November 14, or 95.4%, hit private companies. MODA budgeted a total of NT$90.53 million from 2022 to 2026 for public-private cybersecurity joint defense, completed only 153 company security tests in five years, and expects just 25 in 2027. At an average of NT$18.1 million a year spread over 1.76 million companies, each company gets NT$10.28 a year.
+
+Ko made three requests and asked the Executive Yuan to provide its study results within three months:
+
+- Convene an extraordinary meeting of the National Information and Communication Security Taskforce, with the Premier as convener
+- Raise the public-private joint defense budget and, following Singapore's subsidies of up to 70%, help SMEs hire cybersecurity experts to draw up protection plans
+- Gradually raise the target for government-assisted company security testing from 25 to 30 companies a year to 10,000
+
+Premier Cho Jung-tai replied that ministries facing budget difficulties can use the second reserve fund and that budgets will increase in the future, adding that Vice Premier Cheng Li-chun, who oversees cybersecurity, was convening related meetings the previous week and that week. He did not commit to an extraordinary meeting of the taskforce.
+
+<YouTube id="QB6oRFy19LU" params="start=30" title="General inquiry: cybersecurity joint defense budget and company testing capacity" />
+
 ### Defend Digital Human Rights: Four Concrete Measures
 
 To prevent anti-fraud measures from becoming instruments of digital repression, Legislator Ju-Chun Ko proposed the following four measures:
@@ -113,7 +128,7 @@ On May 30, 2025, Google announced that starting in August, Chrome would no longe
 
 In July 2025, Legislator Ju-Chun Ko held a press conference and tested government websites live, showing that automatic dual-certificate failover had not actually been implemented at some agencies. Chunghwa Telecom's chairman personally responded, calling the findings ["misinformation"](https://www.setn.com/news/1685659), and promised to [regain default trust in Google Chrome by the end of March 2026](https://www.cardu.com.tw/news/detail.php?58073). In April 2026, a [Control Yuan investigation report](https://money.udn.com/money/story/7307/9441895) also found that MODA lacked risk awareness and that Chunghwa Telecom's compliance had failed.
 
-It is now November. Chunghwa Telecom reapplied at the end of last year, but there is still no public confirmation from Google that trust has been restored.
+Chunghwa Telecom reapplied at the end of last year, but as of December 2026 there is still no public confirmation from Google that trust has been restored.
 
 ### This Year: TWCA Intermediate Certificate Serial Numbers Fail Compliance, Forced Revocation
 
@@ -123,16 +138,24 @@ Then, on October 30, a foreign researcher disclosed on [Mozilla's public bug tra
 
 On October 31, TWCA issued an urgent notice asking customers to replace the affected SSL certificates and full certificate chains, with the original intermediate certificates to be revoked before 00:00 on November 6. But the notice only said the change was "in response to international requirements," without fully explaining the root cause or the scope of impact.
 
+### After the Revocation: Final Government Replacement Results Still Unpublished
+
+The affected intermediate certificates were revoked at 1:00 a.m. Taiwan time on November 6. On November 12, TWCA filed its [full incident report](https://bugzilla.mozilla.org/show_bug.cgi?id=2087236) with Mozilla, acknowledging that its CA certificate serial numbers had only about 24 bits of randomness and that a programming error left website and email certificates with only 63 bits. A total of 52,954 subscriber certificates were affected; 51,245 were revoked by the deadline, and the rest had already been revoked or had expired. Of the 16 affected CA certificates, two self-signed root certificates cannot be revoked. On November 28, TWCA pushed the deadline for three remediation items to January 31, 2027. As of December 24, two of them were still awaiting a new system release, and the incident remains open.
+
+On the government side, 962 agencies and 9,772 certificates were affected. [MODA said on November 2](https://moda.gov.tw/press/press-releases/21226) that the certificates had been reissued, that it had commissioned independent third-party testing, and that it would investigate breaches of contract and seek penalties and compensation. Legislator Ko's office spot-checked 54 commonly used websites on November 4, of which 38 used TWCA certificates: at 1:00 p.m., 12 were still serving old intermediate certificates about to be revoked; by 5:47 p.m., three were. In a [follow-up article](https://blog.juchunko.com/en/twca-full-incident-report/), Ko called on the government to publish the final replacement figures and the results of the third-party testing and contract investigation, and to put cross-CA backup, automated renewal, and drills into practice.
+
+<YouTube id="YQfwdcyqgy0" title="The TWCA certificate incident: 962 government agencies affected, flaw found by outside researchers" />
+
 ### Four Problems This Incident Exposes
 
-1. **The deadline is imminent, and government services may break**: If affected websites, apps, and cross-agency APIs do not replace certificates and update their full trust chains in time, HTTPS validation may fail. Which government websites are affected? How many have finished replacing certificates? MODA should publish this now, instead of letting the public discover at the last minute that a site won't load.
+1. **Forced revocation put government services at risk of breaking**: If affected websites, apps, and cross-agency APIs did not replace certificates and update their full trust chains before the deadline, HTTPS validation could fail. Which government websites were affected? How many finished replacing certificates in the end? MODA should publish this in full, instead of letting the public discover at the last minute that a site won't load.
 2. **Over-concentrated dependence means one failure ripples everywhere**: Last year it was Chunghwa Telecom; this year it is TWCA. If critical services depend on the same intermediate CA without effective backup from a different CA, a single vendor problem puts large numbers of government systems at risk at once. Taiwan just went through a trust crisis last year. Why is it worrying about the same kind of outage again?
 3. **Years of noncompliance went undetected. Is auditing just for show?**: The researcher found that TWCA's CA certificate serial number generation pattern dates back to at least 2011 and stayed in use after the 2016 requirement took effect. TWCA did not disclose this itself; an outside researcher found it. Some annual WebTrust audit reports even listed these certificate serial numbers, yet the deficiency was never corrected in time. Only in August 2026 did the National Audit Office note that MODA's new contract with TWCA includes international compliance requirements, penalties, and the agency's right to conduct its own audits. The contract says so, but did anyone check? And if they checked, why did they miss it?
 4. **Cryptographic safeguards cannot be compromised**: International rules require certificate serial numbers to contain enough secure randomness, partly to prevent certificate forgery through certain hash-collision attacks. There is currently no evidence that TWCA's private keys leaked, that certificates were forged, or that HTTPS encryption was broken. But security cannot wait until after a breach to fix the fence. A basic requirement set ten years ago should not be exposed by an outside researcher only today.
 
 ### Legislator Ko's Five Demands
 
-1. **Take inventory now and publish progress**: MODA should inventory affected government agencies, critical public services, state-owned enterprises, and cross-agency APIs, and before the November 6 revocation deadline publish daily certificate replacement progress, full-chain validation results, and outstanding risks.
+1. **Take full inventory and publish the results**: MODA should inventory affected government agencies, critical public services, state-owned enterprises, and cross-agency APIs, and publish the final certificate replacement results, full-chain validation results, and outstanding risks.
 2. **Build cross-CA backup to avoid a single point of failure**: Critical government services should hold backup certificates issued by a different certificate authority and run regular failover drills. Claiming "dual certificates" means nothing without working automatic failover.
 3. **Move to short-lived certificates and automated management**: Under CA/Browser Forum rules, the maximum validity of newly issued public TLS website certificates was cut to 200 days starting March 2026 and will drop to 47 days by 2029. The government already has ACME automated renewal technology. It should publish each agency's actual adoption rate and build the capacity for automated issuance, renewal, deployment, private key rotation, anomaly monitoring, and emergency replacement of intermediate CA chains. Once automation and failure drills mature, it should gradually pilot certificates valid for 10 days or less, shrinking the window of damage from a key leak or misissuance.
 4. **Strengthen technical audits and enforce contract accountability**: TWCA should explain the root cause, affected scope, and remediation. MODA should disclose whether it has exercised its audit rights under the new contract, whether it has opened a contract-performance investigation, and why third-party audits failed to catch the problem. Going forward, automated compliance checks and independent technical reviews should replace blind trust in paper reports.
@@ -192,8 +215,17 @@ Cybersecurity is national security—digital human rights are not negotiable. Su
 ## Timeline
 
 <Timeline>
-	<TimelineItem date="2026.11.06" title="[Revocation Deadline] TWCA original intermediate certificates revoked">
-		TWCA's original intermediate certificates must be revoked before 00:00 on November 6. Legislator Ko demanded that MODA publish affected agencies, replacement progress, and full-chain validation results daily before the deadline.
+	<TimelineItem date="2026.11.28" title="[Remediation] TWCA pushes back some remediation deadlines">
+		TWCA updated its progress on the Mozilla incident ticket, moving the deadline for three remediation items to January 31, 2027.
+	</TimelineItem>
+	<TimelineItem date="2026.11.17" title="[General Inquiry] Call for a larger joint defense budget">
+		Legislator Ko pointed out that 95.4% of the 173 cybersecurity incidents publicly disclosed this year as of November 14 hit private companies. He asked for an extraordinary meeting of the National Information and Communication Security Taskforce, a larger public-private joint defense budget, and a gradual increase in company security testing to 10,000 companies a year. Premier Cho Jung-tai said the second reserve fund can be used if budgets fall short.
+	</TimelineItem>
+	<TimelineItem date="2026.11.12" title="[Incident Report] TWCA publishes its full incident report">
+		TWCA reported that 52,954 subscriber certificates and 16 CA certificates were affected, including two self-signed root certificates that cannot be revoked.
+	</TimelineItem>
+	<TimelineItem date="2026.11.06" title="[Revocation] Affected TWCA intermediate certificates revoked">
+		TWCA revoked the affected intermediate certificates at 1:00 a.m. Taiwan time on November 6. Before the deadline, Legislator Ko demanded that MODA publish affected agencies, replacement progress, and full-chain validation results daily.
 	</TimelineItem>
 	<TimelineItem date="2026.10.31" title="[Urgent Notice] TWCA asks customers to replace certificate chains">
 		TWCA asked customers to replace the affected SSL certificates and full certificate chains, but said only that it was "in response to international requirements," without fully explaining the root cause or scope.

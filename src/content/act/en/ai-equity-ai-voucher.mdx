@@ -1,14 +1,14 @@
 ---
 title: "AI Equity and AI Voucher Initiative"
 description: "Promote Libraries with AI and an AI voucher so paid generative AI is not limited to those with resources. From public library access and campus licensing to AI vouchers, Taiwan needs infrastructure that lets everyone use AI."
-date: 2026-05-12
+date: 2026-11-18
 newsTopicIds: ["09ac8db3-84b0-4966-9967-69872c4e48e5"]
 emoji: "💬"
-status: "Libraries with AI approved by the Ministry of Education; Executive Yuan promised a two-month review of AI vouchers"
+status: "Libraries with AI launched at three national libraries on 2026/11/18; the two-month deadline for the AI voucher review has long passed, and the Ministry of Education said on 12/10 it was still under study"
 ---
 
 import { YouTube } from "@astro-community/astro-embed-youtube";
-import { Coins, GraduationCap } from "lucide-react";
+import { Coins, GraduationCap, Library } from "lucide-react";
 import Cards from "@/components/Cards.astro";
 import Card from "@/components/Card.astro";
 import ActProgress from "@/components/ActProgress.astro";
@@ -22,8 +22,8 @@ Paid AI should not belong only to those with resources. This initiative connects
 
 <ActProgress
 	label="Current progress"
-	value={55}
-	status="Libraries with AI has been approved by the Ministry of Education; AI vouchers are under Executive Yuan review within two months."
+	value={65}
+	status="Libraries with AI launched at three national libraries on November 18, 2026. The two-month deadline for the AI voucher review has long passed, and the Ministry of Education said on December 10 it was still under study."
 />
 
 ## Why AI Equity Is a Public Policy Issue
@@ -36,21 +36,23 @@ Legislator Ko argues that AI should not become a tool reserved for those with re
 
 ## Libraries with AI: The First Public Access Step
 
-The core idea of Libraries with AI is simple: turn libraries into public access points for paid AI. Citizens do not need to pay subscriptions themselves. With a library card from a pilot library, they can use mainstream paid AI tools such as ChatGPT, Claude, and Gemini in public library spaces.
+The core idea of Libraries with AI is simple: turn libraries into public access points for paid AI. On November 18, 2026, the Ministry of Education launched the service under the name "Read and Enjoy AI." Citizens do not need to pay subscriptions themselves. With a valid library card from a participating library, they can use the GPT, Gemini, and Claude model families on site for free, along with tools for image generation, image processing, and slide creation.
 
-The first pilot sites are:
+The first participating libraries are:
 
 1. National Central Library.
 2. National Library of Public Information.
 3. National Taiwan Library.
 
-Each library will initially provide five dedicated computers. Libraries will need reservation, time-limit, and account-management rules to prevent public resources from being monopolized by a small number of users. The Ministry of Education will also support expansion to 47 national universities. National universities can use Higher Education Sprout Project funding, while private universities can apply through existing subsidy channels.
+Each library provides five dedicated computers. Age limits and reservations follow each library's own rules for AI tools, and the computers do not keep personal records.
+
+Campuses come next. The Ministry of Education said earlier that it would support expansion to 47 national universities. National universities can use Higher Education Sprout Project funding, while private universities can apply through existing subsidy channels. In the Education and Culture Committee on November 12, 2026, Ko asked whether computing-power purchases could also cover software tokens. Minister Cheng Ying-yao replied: "We estimate there will be about 2.5 billion next year to help universities and colleges with tokens." National Taiwan University also announced a grant program starting in January 2027: students from low-income, lower-middle-income, and special-circumstance families can receive up to NT$8,000 a year for AI tool subscriptions.
 
 The significance of this policy is not merely the number of computers. It is that the government formally recognizes access to AI tools as a public issue.
 
 ## AI Vouchers: From Pilot Program to Universal Access
 
-Libraries with AI is only a first step. Library computers alone cannot satisfy the needs of all students and citizens. If each library has only five computers, service capacity will remain limited. True AI equity requires a more flexible subsidy tool.
+Libraries with AI is only a first step. Library computers alone cannot satisfy the needs of all students and citizens. With only five computers per library, service capacity will remain limited. True AI equity requires a more flexible subsidy tool.
 
 Ko therefore proposes studying an "AI voucher," "digital voucher," or similar program modeled on the Ministry of Culture's culture voucher. AI vouchers could be used to:
 
@@ -61,6 +63,10 @@ Ko therefore proposes studying an "AI voucher," "digital voucher," or similar pr
 5. Guide the market to provide AI education products suited for Taiwan students and Traditional Chinese users.
 
 The Ministry of Education previously responded that AI voucher design should start from digital citizenship, broader use experience, and AI equity, and suggested that the authority responsible for AI, such as the Ministry of Digital Affairs, may be the appropriate lead. Ko has asked the Executive Yuan not to let AI vouchers become a bureaucratic football, but to convene the relevant agencies at the Cabinet level.
+
+On May 12, Premier Cho Jung-tai promised a review within two months. That deadline passed in July. On December 10, Ko pressed for an update in the Education and Culture Committee: the Ministry of Education had written to MODA in May and, half a year later, had received no written reply. The letter, he said, had "sunk without a trace." A representative of the ministry's Department of Information and Technology Education said officials had visited MODA three times, in October, November, and December. The current direction is for the ministry to provide computing power to students and teachers, tied to courses, and the study is being sped up.
+
+Ko cautioned that if computing-power subsidies become the vehicle, students, parents, and teachers must be able to use mainstream tools. He also worried that schools could end up limited to domestic models approved by the ministry. The ministry's representative replied that it has not restricted use to Taiwanese vendors or Taiwanese models.
 
 ## AI Education Cannot Stay at Patchwork Guidelines
 
@@ -78,9 +84,9 @@ AI equity policy should therefore include three layers:
 
 Legislator Ju-Chun Ko has asked the Executive Yuan and relevant agencies to complete the following work:
 
-1. Provide formal review results within two months on AI vouchers, digital vouchers, or integrated payment options.
-2. Publicly explain the pilot schedule, reservation rules, usage limits, account management, and cybersecurity safeguards for Libraries with AI.
-3. Explain the concrete timeline for paid AI tool access across 47 national universities.
+1. Provide formal review results on AI vouchers, digital vouchers, or integrated payment options. The Executive Yuan's two-month deadline passed in July 2026.
+2. Publicly explain the reservation rules, usage limits, account management, and cybersecurity safeguards for Libraries with AI.
+3. Explain the concrete timeline for paid AI tool access across 47 national universities. The Ministry of Education plans to take stock of computing power at universities and colleges in early 2027, alongside the third phase of the Higher Education Sprout Project.
 4. Study funding support and lawful licensing models for teachers using paid AI tools in classrooms.
 5. Make AI literacy, information evaluation, ethical judgment, and Traditional Chinese AI teaching materials central to education policy.
 
@@ -89,6 +95,14 @@ The AI cabinet cannot remain a slogan. As AI becomes new infrastructure for know
 ## Resource Hub
 
 <Cards>
+	<Card
+		title="Read and Enjoy AI Service Announcement"
+		href="https://www.edu.tw/News_Content.aspx?n=9E7AC85F1954DDA8&sms=169B8E91BB75571F&s=EE0FB1660EDBB982"
+		target="_blank"
+	>
+		<Library slot="icon" />
+		**Ministry of Education**: AI areas, available tools, and eligibility at the three national libraries (in Chinese).
+	</Card>
 	<Card title="Culture Point Program" href="https://twcp.moc.gov.tw/" target="_blank">
 		<Coins slot="icon" />
 		**Policy reference**: Like culture vouchers promote cultural access, AI vouchers can support access to paid AI tools, courses, and
@@ -105,6 +119,15 @@ The AI cabinet cannot remain a slogan. As AI becomes new infrastructure for know
 ## Timeline
 
 <Timeline>
+	<TimelineItem date="2026.12.10" title="[Education Committee Inquiry] Pressing for progress on AI vouchers">
+		Ko pointed out that the Ministry of Education had written to MODA about AI vouchers in May and received no written reply for half a year. A representative of the ministry's Department of Information and Technology Education said that after the May 28 letter, officials visited MODA on October 6, November 9, and December 9, and that the direction is for the ministry to provide computing power to students and teachers, tied to courses.
+	</TimelineItem>
+	<TimelineItem date="2026.11.18" title="[Policy Launch] Three national libraries open Read and Enjoy AI">
+		The National Central Library, National Taiwan Library, and National Library of Public Information launched the service. Each provides five dedicated AI computers, and anyone with a valid library card can use the GPT, Gemini, and Claude model families for free.
+	</TimelineItem>
+	<TimelineItem date="2026.11.12" title="[Education Committee Inquiry] University token funding and shared AI equipment">
+		Minister Cheng Ying-yao estimated "about 2.5 billion next year to help universities and colleges with tokens." Ko also asked for a "shared library of super-intelligence (SI) equipment" that would let universities share robotic arms, robots, and other devices. Cheng promised a preliminary plan within three months. [Transcript](https://acta.tw/evidence/ev_gz_LCIDC01_1158902_00002_bb539f5da8a3) (in Chinese)
+	</TimelineItem>
 	<TimelineItem date="2026.05.12" title="[General Inquiry] Request Executive Yuan review of AI vouchers">
 		Legislator Ju-Chun Ko stated that the functional gap between free and paid AI tools is growing. Without public intervention, AI will
 		deepen education, income, and urban-rural divides. He asked the Executive Yuan to convene the Ministry of Education, Ministry of Digital
