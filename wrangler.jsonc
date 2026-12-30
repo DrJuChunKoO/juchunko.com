@@ -5,6 +5,23 @@
 	"assets": {
 		"directory": "./dist",
 		"binding": "ASSETS",
+		// Pages with a Markdown version must reach the Worker so it can negotiate on Accept.
+		// Keep in sync with getMarkdownAssetPath() in src/worker/content-negotiation.ts.
+		"run_worker_first": [
+			"/",
+			"/en",
+			"/en/",
+			"/en/act/*",
+			"/en/manual/*",
+			"/en/fragment/*",
+			"/zh-TW",
+			"/zh-TW/",
+			"/zh-TW/act/*",
+			"/zh-TW/manual/*",
+			"/zh-TW/fragment/*",
+			"!/*.png",
+			"!/*.md",
+		],
 	},
 	"observability": {
 		"logs": {

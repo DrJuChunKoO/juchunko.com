@@ -54,3 +54,14 @@ test("canonical HTML responses also vary on Accept", async () => {
 	assert.equal(response.headers.get("Content-Type"), "text/html");
 	assert.equal(response.headers.get("Vary"), "Accept");
 });
+
+test("only successful negotiated pages are cached at the edge", async () => {
+	const fetchWithStatus = (path: string, status: number) =>
+		fetchNegotiatedAsset(new Request(`https://juchunko.com${path}`), {
+			fetch: () => Promise.resolve(new Response(null, { status })),
+		} satisfies AssetFetcher);
+
+	assert.match((await fetchWithStatus("/en/act/ai-basic-act/", 200)).headers.get("Cache-Control") ?? "", /s-maxage=86400/);
+	assert.equal((await fetchWithStatus("/en/act/missing", 404)).headers.get("Cache-Control"), null);
+	assert.equal((await fetchWithStatus("/favicon.png", 200)).headers.get("Cache-Control"), null);
+});

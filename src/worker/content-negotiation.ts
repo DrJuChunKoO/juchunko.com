@@ -8,6 +8,10 @@ const markdownAssetPaths: Record<string, string> = {
 	"/zh-TW/": "/llms.txt",
 };
 
+// Browsers still revalidate, but the edge can answer without running the Worker.
+// Workers Cache keys include the Worker version, so every deploy starts fresh.
+const NEGOTIATED_CACHE_CONTROL = "public, max-age=0, s-maxage=86400, must-revalidate";
+
 export function acceptsMarkdown(accept: string | null) {
 	return Boolean(
 		accept
@@ -57,6 +61,9 @@ export async function fetchNegotiatedAsset(request: Request, assets: AssetFetche
 	if (!canNegotiate) return assetResponse;
 
 	const response = addVary(assetResponse, "Accept");
+	if (response.ok) {
+		response.headers.set("Cache-Control", NEGOTIATED_CACHE_CONTROL);
+	}
 	if (serveMarkdown) {
 		response.headers.set("Content-Type", "text/markdown; charset=utf-8");
 	}
