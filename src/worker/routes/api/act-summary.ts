@@ -258,7 +258,7 @@ app.get("/", async (c) => {
 
 	try {
 		const { body, sourcePath, title } = await fetchActMdx(langResult.data, slugResult.data);
-		const openrouter = createOpenAICompatible({
+		const openrouter: OpenAICompatibleProvider = createOpenAICompatible({
 			name: "openrouter",
 			apiKey: c.env.OPENROUTER_API_KEY,
 			baseURL: "https://gateway.ai.cloudflare.com/v1/3f1f83a939b2fc99ca45fd8987962514/juchunko-com/openrouter",
