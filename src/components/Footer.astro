@@ -24,30 +24,21 @@ const trustLinks =
 ---
 
 <footer id="footer" class="relative w-full print:hidden">
-	<div
-		class="border-border dark:bg-background pointer-events-none absolute h-full w-full border-t bg-white contrast-more:shadow-[0_0_0_1px_#000] contrast-more:dark:shadow-[0_0_0_1px_#fff]"
-	>
-	</div>
-	<div
-		class="relative mx-auto flex max-w-360 flex-col gap-8 py-8 pr-[max(env(safe-area-inset-right),2rem)] pl-[max(env(safe-area-inset-left),2rem)] md:max-w-[90vw]"
-	>
-		{
-			currentPath !== "/" && (
-				<div class="flex items-center gap-6 max-md:justify-center">
-					<LanguageSelector client:only="react" />
-				</div>
-			)
-		}
+	<div class="border-border dark:bg-background pointer-events-none absolute h-full w-full border-t bg-white contrast-more:shadow-[0_0_0_1px_#000] contrast-more:dark:shadow-[0_0_0_1px_#fff]"></div>
+	<div class="relative mx-auto flex max-w-360 flex-col gap-8 py-8 pr-[max(env(safe-area-inset-right),2rem)] pl-[max(env(safe-area-inset-left),2rem)] md:max-w-[90vw]">
+		{currentPath !== "/" && (
+			<div class="flex items-center gap-6 max-md:justify-center">
+				<LanguageSelector client:only="react" />
+			</div>
+		)}
 		<div class="flex items-center gap-6 max-md:flex-col-reverse md:justify-between">
 			<div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-gray-500 max-md:justify-center dark:text-gray-300">
 				<span>© {new Date().getFullYear()} JUCHUNKO.COM All rights reserved.</span>
-				{
-					trustLinks.map((link) => (
-						<a class="hover:text-foreground underline-offset-4 hover:underline focus-visible:underline" href={link.href}>
-							{link.label}
-						</a>
-					))
-				}
+				{trustLinks.map((link) => (
+					<a class="hover:text-foreground underline-offset-4 hover:underline focus-visible:underline" href={link.href}>
+						{link.label}
+					</a>
+				))}
 			</div>
 
 			<div class="flex items-center gap-3">

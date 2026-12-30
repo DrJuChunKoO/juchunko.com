@@ -29,25 +29,22 @@ const relatedPages = Object.fromEntries(
 			<p class="font-medium tracking-tight text-gray-500 opacity-75 dark:text-gray-400">{description}</p>
 			<h1>{title}</h1>
 		</div>
-		<span
-			class="absolute top-0 right-8 hidden h-24 w-16 items-end justify-center rounded-b-xl bg-linear-to-b from-gray-100 to-gray-200 p-3 text-4xl md:flex dark:from-white/10 dark:to-white/5"
-			>📰</span
-		>
+		<span class="absolute top-0 right-8 hidden h-24 w-16 items-end justify-center rounded-b-xl bg-linear-to-b from-gray-100 to-gray-200 p-3 text-4xl md:flex dark:from-white/10 dark:to-white/5">
+			📰
+		</span>
 
 		<NewsPage client:only="react" lang={lang as "en" | "zh-TW"} {relatedPages} />
 		<noscript>
 			<p>{t("newsPage.noScript")}</p>
 			<ul>
-				{
-					relatedPosts
-						.filter((post) => post.data.newsTopicIds.length > 0)
-						.slice(0, 6)
-						.map((post) => (
-							<li>
-								<a href={`/${lang}/act/${getSlugFromContentId(post.id)}`}>{post.data.title}</a>
-							</li>
-						))
-				}
+				{relatedPosts
+					.filter((post) => post.data.newsTopicIds.length > 0)
+					.slice(0, 6)
+					.map((post) => (
+						<li>
+							<a href={`/${lang}/act/${getSlugFromContentId(post.id)}`}>{post.data.title}</a>
+						</li>
+					))}
 			</ul>
 		</noscript>
 	</div>

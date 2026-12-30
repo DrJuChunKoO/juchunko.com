@@ -25,44 +25,39 @@ const description = t("home.legislatorActivity.subtitle");
 			<h1>{t("home.legislatorActivity.title")}</h1>
 		</div>
 
-		{
-			lang === "zh-TW" && (
-				<Callout key="ly-api" class="mb-4" closable={false}>
-					<div class="text-gray-600 dark:text-gray-400">
-						資料來源：
-						<a
-							href="https://ly.govapi.tw/v2/"
-							target="_blank"
-							rel="noopener noreferrer"
-							class="underline hover:text-blue-600 dark:hover:text-blue-400"
-						>
-							LYAPI
-						</a>
-					</div>
-				</Callout>
-			)
-		}
-		{
-			lang === "en" && (
-				<Callout key="ly-api-en" class="mb-4" closable={false}>
-					<div class="text-gray-600 dark:text-gray-400">
-						Data Source:
-						<a
-							href="https://ly.govapi.tw/v2/"
-							target="_blank"
-							rel="noopener noreferrer"
-							class="underline hover:text-blue-600 dark:hover:text-blue-400"
-						>
-							LYAPI
-						</a>
-					</div>
-				</Callout>
-			)
-		}
-		<span
-			class="absolute top-0 right-8 hidden h-24 w-16 items-end justify-center rounded-b-xl bg-linear-to-b from-gray-100 to-gray-200 p-3 text-4xl md:flex dark:from-white/10 dark:to-white/5"
-			>📅</span
-		>
+		{lang === "zh-TW" && (
+			<Callout key="ly-api" class="mb-4" closable={false}>
+				<div class="text-gray-600 dark:text-gray-400">
+					資料來源：
+					<a
+						href="https://ly.govapi.tw/v2/"
+						target="_blank"
+						rel="noopener noreferrer"
+						class="underline hover:text-blue-600 dark:hover:text-blue-400"
+					>
+						LYAPI
+					</a>
+				</div>
+			</Callout>
+		)}
+		{lang === "en" && (
+			<Callout key="ly-api-en" class="mb-4" closable={false}>
+				<div class="text-gray-600 dark:text-gray-400">
+					Data Source:
+					<a
+						href="https://ly.govapi.tw/v2/"
+						target="_blank"
+						rel="noopener noreferrer"
+						class="underline hover:text-blue-600 dark:hover:text-blue-400"
+					>
+						LYAPI
+					</a>
+				</div>
+			</Callout>
+		)}
+		<span class="absolute top-0 right-8 hidden h-24 w-16 items-end justify-center rounded-b-xl bg-linear-to-b from-gray-100 to-gray-200 p-3 text-4xl md:flex dark:from-white/10 dark:to-white/5">
+			📅
+		</span>
 		<LegislatorActivity lang={lang as "en" | "zh-TW"} />
 	</div>
 </PageLayout>

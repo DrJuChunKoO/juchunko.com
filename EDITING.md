@@ -119,14 +119,15 @@ const pages = await getCollection("news");
 ```astro
 // src/pages/[lang]/index.astro // ... const news = (await getCollection("news")) .filter((post) => post.id.startsWith(lang + "/"))
 .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
-
 <PageLayout ...>
 	<!-- ... 其他區塊 ... -->
 
 	<!-- 新增 News 區塊 -->
 	<h1 class="text-foreground mt-12 mb-6 text-center text-2xl font-bold md:text-left">{t("cat.news")}</h1>
 	<div class="grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] gap-3 md:grid-cols-[repeat(auto-fill,minmax(300px,1fr))] md:gap-6">
-		{news.map((post) => <CardLink post={post} lang={lang} category="news" />)}
+		{news.map((post) => (
+			<CardLink post={post} lang={lang} category="news" />
+		))}
 	</div>
 </PageLayout>
 ```

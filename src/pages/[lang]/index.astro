@@ -60,38 +60,34 @@ const recentlyUpdatedBadge = lang === "zh-TW" ? "最近更新" : "Recently updat
 	<section id="achievements" class="mb-12 scroll-mt-24 space-y-6 md:scroll-mt-28">
 		<h2 class="text-foreground mt-2 text-2xl font-bold md:text-3xl">{copy.sectionTitles.achievements}</h2>
 		<div class="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-[repeat(auto-fill,minmax(300px,1fr))] md:gap-6">
-			{
-				featuredActs.map((post) => (
-					<CardLink
-						compactMobile
-						post={post}
-						lang={lang}
-						category="act"
-						showDescription
-						description={getFeaturedAchievementSummary(post.id, lang)}
-						badge={isRecentlyUpdated(post.data.updatedDate) ? recentlyUpdatedBadge : undefined}
-						headingLevel={3}
-					/>
-				))
-			}
+			{featuredActs.map((post) => (
+				<CardLink
+					compactMobile
+					post={post}
+					lang={lang}
+					category="act"
+					showDescription
+					description={getFeaturedAchievementSummary(post.id, lang)}
+					badge={isRecentlyUpdated(post.data.updatedDate) ? recentlyUpdatedBadge : undefined}
+					headingLevel={3}
+				/>
+			))}
 		</div>
 	</section>
 
 	<section id="issues" class="mb-12 scroll-mt-24 space-y-6 md:scroll-mt-28">
 		<h2 class="text-foreground mt-2 text-2xl font-bold md:text-3xl">{copy.sectionTitles.issues}</h2>
 		<div class="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-[repeat(auto-fill,minmax(300px,1fr))] md:gap-6">
-			{
-				issueActs.map((post) => (
-					<CardLink
-						compactMobile
-						post={post}
-						lang={lang}
-						category="act"
-						badge={isRecentlyUpdated(post.data.updatedDate) ? recentlyUpdatedBadge : undefined}
-						headingLevel={3}
-					/>
-				))
-			}
+			{issueActs.map((post) => (
+				<CardLink
+					compactMobile
+					post={post}
+					lang={lang}
+					category="act"
+					badge={isRecentlyUpdated(post.data.updatedDate) ? recentlyUpdatedBadge : undefined}
+					headingLevel={3}
+				/>
+			))}
 		</div>
 	</section>
 
@@ -112,36 +108,32 @@ const recentlyUpdatedBadge = lang === "zh-TW" ? "最近更新" : "Recently updat
 			<div class="space-y-4">
 				<h3 class="text-foreground text-xl font-semibold">{copy.sectionTitles.manuals}</h3>
 				<div class="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-[repeat(auto-fill,minmax(300px,1fr))] md:gap-6">
-					{
-						manuals.map((post) => (
-							<CardLink
-								compactMobile
-								post={post}
-								lang={lang}
-								category="manual"
-								badge={isRecentlyUpdated(post.data.updatedDate) ? recentlyUpdatedBadge : undefined}
-								headingLevel={4}
-							/>
-						))
-					}
+					{manuals.map((post) => (
+						<CardLink
+							compactMobile
+							post={post}
+							lang={lang}
+							category="manual"
+							badge={isRecentlyUpdated(post.data.updatedDate) ? recentlyUpdatedBadge : undefined}
+							headingLevel={4}
+						/>
+					))}
 				</div>
 			</div>
 
 			<div class="space-y-4">
 				<h3 class="text-foreground text-xl font-semibold">{copy.sectionTitles.fragments}</h3>
 				<div class="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-[repeat(auto-fill,minmax(300px,1fr))] md:gap-6">
-					{
-						fragments.map((post) => (
-							<CardLink
-								compactMobile
-								post={post}
-								lang={lang}
-								category="fragment"
-								badge={isRecentlyUpdated(post.data.updatedDate) ? recentlyUpdatedBadge : undefined}
-								headingLevel={4}
-							/>
-						))
-					}
+					{fragments.map((post) => (
+						<CardLink
+							compactMobile
+							post={post}
+							lang={lang}
+							category="fragment"
+							badge={isRecentlyUpdated(post.data.updatedDate) ? recentlyUpdatedBadge : undefined}
+							headingLevel={4}
+						/>
+					))}
 				</div>
 			</div>
 		</div>

@@ -45,20 +45,18 @@ const shareLinks = [
 <div class="mx-auto mt-16 max-w-3xl border-t-2 border-black/5 pt-6 dark:border-white/5">
 	<p class="mb-3 text-sm font-semibold tracking-tight text-gray-500 dark:text-gray-400">{t("post.share")}</p>
 	<div class="grid grid-cols-3 gap-3 md:flex md:flex-wrap">
-		{
-			shareLinks.map(({ href, label, Icon }) => (
-				<a
-					href={href}
-					target="_blank"
-					rel="noopener noreferrer"
-					aria-label={label}
-					class="bg-secondary text-secondary-foreground hover:bg-accent hover:text-accent-foreground focus-visible:outline-primary/50 inline-flex flex-col items-center gap-1.5 rounded-xl px-2 py-3 transition-[transform,background-color,color,box-shadow] hover:shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 motion-safe:hover:scale-105 motion-safe:active:scale-[0.97] md:w-20"
-				>
-					<Icon class="size-6" />
-					<span class="text-xs font-medium">{label}</span>
-				</a>
-			))
-		}
+		{shareLinks.map(({ href, label, Icon }) => (
+			<a
+				href={href}
+				target="_blank"
+				rel="noopener noreferrer"
+				aria-label={label}
+				class="bg-secondary text-secondary-foreground hover:bg-accent hover:text-accent-foreground focus-visible:outline-primary/50 inline-flex flex-col items-center gap-1.5 rounded-xl px-2 py-3 transition-[transform,background-color,color,box-shadow] hover:shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 motion-safe:hover:scale-105 motion-safe:active:scale-[0.97] md:w-20"
+			>
+				<Icon class="size-6" />
+				<span class="text-xs font-medium">{label}</span>
+			</a>
+		))}
 		<button
 			type="button"
 			data-copy-link
@@ -69,7 +67,9 @@ const shareLinks = [
 			<span data-copy-link-icon>
 				<TablerLink class="size-6" />
 			</span>
-			<span data-copy-link-label class="text-xs font-medium">{t("post.share.copy")}</span>
+			<span data-copy-link-label class="text-xs font-medium">
+				{t("post.share.copy")}
+			</span>
 			<span data-copy-link-status aria-live="polite" class="sr-only"></span>
 		</button>
 	</div>

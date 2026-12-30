@@ -275,39 +275,33 @@ app.get("/", async (c) => {
 		const meetList = meetsRes.meets.map((entry) => mapMeetActivity(entry)).filter((item): item is MeetActivity => !!item);
 
 		const activities: ActivityItem[] = [
-			...proposedBills.map(
-				(bill): ActivityItem => ({
-					id: bill.id,
-					type: "propose",
-					title: bill.title,
-					date: parseToDate(bill.updatedAt)?.toISOString() || null,
-					url: bill.url,
-					status: bill.status,
-					law: bill.law,
-				}),
-			),
-			...cosignedBills.map(
-				(bill): ActivityItem => ({
-					id: bill.id,
-					type: "cosign",
-					title: bill.title,
-					date: parseToDate(bill.updatedAt)?.toISOString() || null,
-					url: bill.url,
-					status: bill.status,
-					law: bill.law,
-				}),
-			),
-			...meetList.map(
-				(meet): ActivityItem => ({
-					id: meet.id,
-					type: "meet",
-					title: meet.name,
-					date: parseToDate(meet.date)?.toISOString() || null,
-					url: meet.url,
-					meetingType: meet.type,
-					location: meet.location,
-				}),
-			),
+			...proposedBills.map((bill): ActivityItem => ({
+				id: bill.id,
+				type: "propose",
+				title: bill.title,
+				date: parseToDate(bill.updatedAt)?.toISOString() || null,
+				url: bill.url,
+				status: bill.status,
+				law: bill.law,
+			})),
+			...cosignedBills.map((bill): ActivityItem => ({
+				id: bill.id,
+				type: "cosign",
+				title: bill.title,
+				date: parseToDate(bill.updatedAt)?.toISOString() || null,
+				url: bill.url,
+				status: bill.status,
+				law: bill.law,
+			})),
+			...meetList.map((meet): ActivityItem => ({
+				id: meet.id,
+				type: "meet",
+				title: meet.name,
+				date: parseToDate(meet.date)?.toISOString() || null,
+				url: meet.url,
+				meetingType: meet.type,
+				location: meet.location,
+			})),
 		];
 
 		activities.sort((a, b) => {

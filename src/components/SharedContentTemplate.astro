@@ -121,10 +121,9 @@ const definedTermSetSchema =
 >
 	{articleSchema && <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />}
 	{definedTermSetSchema && <script type="application/ld+json" set:html={JSON.stringify(definedTermSetSchema)} />}
-	<span
-		class="absolute top-0 right-8 hidden h-24 w-16 items-end justify-center rounded-b-xl bg-gradient-to-b from-gray-100 to-gray-200 p-3 text-4xl md:flex dark:from-white/10 dark:to-white/5"
-		>{post.data.emoji}</span
-	>
+	<span class="absolute top-0 right-8 hidden h-24 w-16 items-end justify-center rounded-b-xl bg-gradient-to-b from-gray-100 to-gray-200 p-3 text-4xl md:flex dark:from-white/10 dark:to-white/5">
+		{post.data.emoji}
+	</span>
 	<article class="prose prose-slate dark:prose-invert mx-auto max-w-3xl" id="content">
 		{categoryKey && <p class="font-medium tracking-tight text-gray-500 opacity-75 dark:text-gray-400">{t(`cat.${categoryKey}`)}</p>}
 		<ActSummary collection={currentCollection} lang={lang} slug={postSlug} client:load />
@@ -133,17 +132,15 @@ const definedTermSetSchema =
 
 	<ShareButtons title={post.data.title} url={Astro.url.href} lang={lang} />
 
-	{
-		(prevPost || nextPost) && (
-			<div class="mx-auto mt-20 max-w-3xl border-t-2 border-black/5 py-6 dark:border-white/5">
-				<h2 class="mb-3 text-xl font-semibold">{t("post.recommend")}</h2>
-				<div class="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
-					{nextPost && <CardLink post={nextPost} lang={lang} category={categoryForCard} headingLevel={3} />}
-					{prevPost && <CardLink post={prevPost} lang={lang} category={categoryForCard} headingLevel={3} />}
-				</div>
+	{(prevPost || nextPost) && (
+		<div class="mx-auto mt-20 max-w-3xl border-t-2 border-black/5 py-6 dark:border-white/5">
+			<h2 class="mb-3 text-xl font-semibold">{t("post.recommend")}</h2>
+			<div class="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
+				{nextPost && <CardLink post={nextPost} lang={lang} category={categoryForCard} headingLevel={3} />}
+				{prevPost && <CardLink post={prevPost} lang={lang} category={categoryForCard} headingLevel={3} />}
 			</div>
-		)
-	}
+		</div>
+	)}
 </PageLayout>
 
 <style is:global>
