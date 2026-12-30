@@ -29,6 +29,7 @@ export async function customRenderer({ title, description, pathname }: RenderFun
 				style: {
 					display: "flex",
 					flexDirection: "column",
+					boxSizing: "border-box",
 					width: "86%",
 					height: "76%",
 					backgroundColor: "white",
@@ -70,6 +71,7 @@ export async function customRenderer({ title, description, pathname }: RenderFun
 							fontSize: "58px",
 							fontWeight: 700,
 							color: "#111827",
+							marginTop: 0,
 							marginBottom: "18px",
 							lineHeight: 1.1,
 							letterSpacing: "-0.025em",
@@ -82,6 +84,7 @@ export async function customRenderer({ title, description, pathname }: RenderFun
 							"p",
 							{
 								style: {
+									margin: 0,
 									fontSize: "32px",
 									color: "#4B5563",
 									lineHeight: 1.5,
